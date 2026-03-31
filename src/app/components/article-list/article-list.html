@@ -1,0 +1,26 @@
+<p>article-list works!</p>
+<div class="article-list-container">
+  <div class="header">
+    <h2>Мои статьи</h2>
+    <button class="btn btn-primary" routerLink="/editor/new">Создать статью</button>
+  </div>
+
+  <div class="articles-grid">
+    <div *ngFor="let article of articles" class="article-card" [routerLink]="['/editor', article.id]">
+      <div class="article-card-content">
+        <h3>{{ article.title }}</h3>
+        <p class="preview">{{ article.content | slice:0:100 }}...</p>
+        <div class="meta">
+          <span>Создано: {{ article.createdAt | date:'dd.MM.yyyy' }}</span>
+          <span>Обновлено: {{ article.updatedAt | date:'dd.MM.yyyy' }}</span>
+        </div>
+      </div>
+      <button class="delete-btn" (click)="deleteArticle(article.id, $event)" title="Удалить">🗑️</button>
+    </div>
+
+    <div *ngIf="articles.length === 0" class="empty-state">
+      <p>У вас пока нет статей</p>
+      <button class="btn btn-primary" routerLink="/editor/new">Создать первую статью</button>
+    </div>
+  </div>
+</div>

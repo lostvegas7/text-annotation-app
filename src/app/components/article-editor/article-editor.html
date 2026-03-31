@@ -1,0 +1,44 @@
+<div class="editor-container">
+  <div class="editor-header">
+    <button class="btn-back" routerLink="/">← Назад к списку</button>
+    <div class="actions">
+      <ng-container *ngIf="isViewMode">
+        <button class="btn btn-primary" (click)="editArticle()">Редактировать</button>
+        <button class="btn btn-danger" (click)="deleteArticle()">Удалить</button>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="editor-content">
+    <div *ngIf="isEditMode" class="edit-mode">
+      <input type="text"
+             class="title-input"
+             [(ngModel)]="article.title"
+             placeholder="Введите название статьи...">
+
+      <textarea class="content-textarea"
+                [(ngModel)]="article.content"
+                placeholder="Введите текст статьи..."
+                rows="15"></textarea>
+
+      <div class="editor-actions">
+        <button class="btn btn-secondary" (click)="cancelEdit()">Отмена</button>
+        <button class="btn btn-primary" (click)="saveArticle()">Сохранить</button>
+      </div>
+    </div>
+
+    <div *ngIf="isViewMode" class="view-mode">
+      <h1>{{ article.title }}</h1>
+      <div class="meta">
+        <span>Создано: {{ article.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+        <span>Обновлено: {{ article.updatedAt | date:'dd.MM.yyyy HH:mm' }}</span>
+      </div>
+      <div class="content">
+        <app-text-annotator
+          [articleId]="article.id"
+          [content]="article.content">
+        </app-text-annotator>
+      </div>
+    </div>
+  </div>
+</div>

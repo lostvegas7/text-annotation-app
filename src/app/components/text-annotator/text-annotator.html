@@ -1,0 +1,47 @@
+<div class="text-annotator">
+  <div class="text-container"
+       #textContainer
+       (mouseup)="onTextSelection()">
+    <!-- Содержимое будет вставлено через innerHTML -->
+  </div>
+
+  <div *ngIf="showAnnotationModal" class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>Создать аннотацию</h3>
+      <div class="selected-text">
+        <strong>Выделенный текст:</strong>
+        <p>"{{ selectedText }}"</p>
+      </div>
+
+      <div class="form-group">
+        <label>Цвет подсветки:</label>
+        <div class="color-options">
+          <button *ngFor="let color of colors"
+                  type="button"
+                  [style]="{backgroundColor: color.value}"
+                  class="color-btn {{ color.class }}"
+                  [class.selected]="selectedColor === color.value"
+                  (click)="selectedColor = color.value"
+                  [attr.title]="color.label">
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Аннотация:</label>
+        <textarea [(ngModel)]="annotationNote"
+                  placeholder="Введите примечание..."
+                  rows="4"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Отмена</button>
+        <button type="button" class="btn btn-primary"
+                (click)="saveAnnotation()"
+                [disabled]="!annotationNote.trim()">
+          Сохранить
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
